@@ -396,6 +396,8 @@ const map: Record<string, () => JSX.Element> = {
   'pneumonia-cnn-vit': GradCam,
   'xray-casting-defects': Detection,
   'quantum-circuit-dataset': Circuit,
+  'math-understanding-dataset': Document,
+  'agv-bms-monitor': Signal,
   'cnn-drag-prediction': Airfoil,
   'layoutlmv3-funsd': Document,
   'corrosion-segmentation': Segmentation,

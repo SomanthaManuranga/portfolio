@@ -30,7 +30,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: 13, suffix: '', label: 'Public AI & engineering projects' },
+  { value: 15, suffix: '', label: 'Public AI & engineering projects' },
   { value: 3, suffix: '', label: 'DeepLearning.AI specializations' },
   { value: 2, suffix: '', label: 'Engineering & AI degrees' },
   { value: 3, suffix: '', label: 'Languages spoken' },
@@ -170,6 +170,28 @@ export const projects: Project[] = [
     accent: '#a78bfa',
   },
   {
+    slug: 'math-understanding-dataset',
+    title: 'Math Understanding: Rule-Based Equation–Text Dataset from arXiv',
+    category: 'LLM & NLP',
+    year: '2026',
+    context: 'Project Work NLP · OTH Amberg-Weiden · in progress',
+    summary:
+      'A fully traceable pipeline that links every displayed equation in 50 arXiv papers to its name and explanation, and every symbol to its meaning, without prompting a language model. Structure comes first (LaTeXML HTML and MathML), grammar rules on a spaCy parse second.',
+    highlights: [
+      'Equations, symbols and referring sentences are exact look-ups in the arXiv HTML; only names and meanings need language rules.',
+      'Every entry carries an audit trail naming the function that produced each piece of information.',
+      'On unseen papers about 60% of names and 70% of symbol meanings are fully right; a relation metric in [-1, 1] and a manual RAG test complete the study.',
+    ],
+    metrics: [
+      { value: '930', label: 'Equations' },
+      { value: '519', label: 'Symbols' },
+      { value: '0', label: 'LLM calls in the pipeline' },
+    ],
+    tech: ['Python', 'spaCy', 'BeautifulSoup', 'MathML', 'TF-IDF', 'arXiv'],
+    links: [{ label: 'Code', href: repo('math-understanding-arxiv-equation-dataset'), kind: 'code' }],
+    accent: '#60a5fa',
+  },
+  {
     slug: 'cnn-drag-prediction',
     title: 'CNN Surrogate Model for Aerodynamic Drag Prediction',
     category: 'Engineering AI',
@@ -288,6 +310,28 @@ export const projects: Project[] = [
     tech: ['Python', 'Webots', 'TurtleBot3', 'MQTT', 'Flask', 'A*', 'Digital Twin'],
     links: [{ label: 'Code', href: repo('Alia-Delivery-Project'), kind: 'code' }],
     accent: '#2dd4bf',
+  },
+  {
+    slug: 'agv-bms-monitor',
+    title: 'AGV Battery Monitor: Live BMS Data over CAN',
+    category: 'Robotics',
+    year: '2026',
+    context: 'Methods of Digital Automation · OTH Amberg-Weiden · team project, in progress',
+    summary:
+      'A Raspberry Pi 5 listens read-only on the CAN bus of an automated guided vehicle, decodes the battery management system and serves a live web dashboard to any phone or laptop in the vehicle network.',
+    highlights: [
+      'Checked the vendor protocol frame by frame against real recordings and found two wrong scale factors and an undocumented info frame.',
+      'FastAPI backend with WebSocket stream, per-value freshness, alarms, event log, trend history and CSV export; English and German.',
+      'Runs in Docker on the Pi, or on a laptop from a recorded log or a built-in battery simulator.',
+    ],
+    metrics: [
+      { value: '500 kbit/s', label: 'CAN bus' },
+      { value: '12', label: 'Cell voltages live' },
+      { value: '18', label: 'Backend tests' },
+    ],
+    tech: ['Python', 'FastAPI', 'WebSocket', 'SocketCAN', 'Raspberry Pi', 'Docker'],
+    links: [{ label: 'Code', href: repo('agv-bms-can-monitor'), kind: 'code' }],
+    accent: '#34d399',
   },
   {
     slug: 'ml-challenge',
