@@ -6,7 +6,7 @@ import Hero from './components/Hero';
 import Intro from './components/Intro';
 import Nav from './components/Nav';
 import Projects from './components/Projects';
-import Statement from './components/Reel';
+import Statement from './components/Statement';
 import { Background, Beyond, Contact, Experience, Skills } from './components/Sections';
 import { scroll, scrollToId } from './lib/scroll';
 import { bindUiSounds } from './lib/sound';

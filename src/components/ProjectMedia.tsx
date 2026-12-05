@@ -1,7 +1,7 @@
 /**
  * Project card visuals built from real project output: result images, before/after wipes,
- * real charts and headline numbers. Each one shows a still "poster" and only moves while
- * its card is live (hovered, or scrolled into view), which the wrapper marks with .is-live.
+ * real charts and headline numbers. Each one rests on a still "poster" and moves while it
+ * is on screen, which the wrapper marks with .is-live.
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { asset } from './ui';
@@ -365,28 +365,11 @@ function Thermo() {
   );
 }
 
-const PRINTER = [
-  { src: 'corexy-printer', label: 'Printing a part', pos: 'center 55%' },
-  { src: 'corexy-sliced', label: 'Sliced model', pos: 'center 45%' },
-  { src: 'corexy-part', label: 'Printed part', pos: 'center 72%' },
-  { src: 'corexy-bowl', label: 'Printed part', pos: 'center 50%' },
-];
 function Printer({ live }: MediaProps) {
-  const i = useCycle(PRINTER.length, live, 1800);
   return (
-    <div className="pm pm-photo">
-      {PRINTER.map((s, n) => (
-        <img
-          key={s.src}
-          className={`pm-img pm-slide${n === 0 ? ' pm-kb' : ''}${n === i ? ' on' : ''}`}
-          src={img(s.src)}
-          alt=""
-          loading="lazy"
-          style={{ objectPosition: s.pos }}
-        />
-      ))}
-      <Chip at="tl">{PRINTER[i].label}</Chip>
-    </div>
+    <Photo src="corexy-timelapse-poster" clip="corexy-timelapse" live={live}>
+      <Chip at="tl">Time-lapse of a print</Chip>
+    </Photo>
   );
 }
 

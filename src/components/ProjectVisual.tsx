@@ -1,8 +1,7 @@
 /**
  * The visual at the top of a project card and of its case study.
  * Most projects use real output (see ProjectMedia); a few without a usable image keep a drawn scene.
- * A visual rests on a still frame and plays only while it is "live": the card is hovered or focused,
- * it has just scrolled into view (once), or, on touch screens, it is in view.
+ * A visual plays while it is "live", meaning on screen; otherwise it rests on a still frame.
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { projects, type Category } from '../data/content';
@@ -92,62 +91,37 @@ export const categoryColor: Record<Category, string> = {
   'Data & ML': '#7cb7ff',
 };
 
+/**
+ * A visual plays for as long as it is on screen and stops when it is scrolled away,
+ * so nothing has to be hovered. Reduced motion keeps the still frame.
+ */
 function useLive(always: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(always);
   useEffect(() => {
     const el = ref.current;
     if (always || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const card = el.closest<HTMLElement>('.wcard') ?? el;
-    const touch = matchMedia('(hover: none)').matches;
-    let hover = false;
-    let seen = false;
-    const timers: number[] = [];
-    const on = () => {
-      hover = true;
-      setLive(true);
-    };
-    const off = () => {
-      hover = false;
-      setLive(false);
-    };
+    let timer = 0;
     const io = new IntersectionObserver(
       ([e]) => {
-        const inView = e.intersectionRatio >= 0.6;
-        if (touch) return setLive(inView);
-        if (!inView || seen) return;
-        seen = true;
-        // play once on arrival, left to right across the row
+        window.clearTimeout(timer);
+        if (e.intersectionRatio < 0.3) return setLive(false);
+        // start left to right across a row, so neighbours are not in step
         const delay = (el.getBoundingClientRect().left / window.innerWidth) * 1400;
-        timers.push(
-          window.setTimeout(() => {
-            setLive(true);
-            timers.push(window.setTimeout(() => !hover && setLive(false), 5200));
-          }, delay),
-        );
+        timer = window.setTimeout(() => setLive(true), delay);
       },
-      { threshold: [0, 0.6] },
+      { threshold: [0, 0.3] },
     );
     io.observe(el);
-    if (!touch) {
-      card.addEventListener('pointerenter', on);
-      card.addEventListener('pointerleave', off);
-      card.addEventListener('focus', on);
-      card.addEventListener('blur', off);
-    }
     return () => {
       io.disconnect();
-      timers.forEach((t) => window.clearTimeout(t));
-      card.removeEventListener('pointerenter', on);
-      card.removeEventListener('pointerleave', off);
-      card.removeEventListener('focus', on);
-      card.removeEventListener('blur', off);
+      window.clearTimeout(timer);
     };
   }, [always]);
   return [ref, live] as const;
 }
 
-/** `always` keeps it playing (used in the open case study). */
+/** `always` plays it without waiting to be on screen (used in the open case study). */
 export default function ProjectVisual({ slug, className = '', always = false }: { slug: string; className?: string; always?: boolean }) {
   const [ref, live] = useLive(always);
   const category = projects.find((p) => p.slug === slug)?.category;
