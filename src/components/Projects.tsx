@@ -3,8 +3,10 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, FileText, PlayCircle, X 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { categories, projects, type Category, type Link, type Project } from '../data/content';
+import { flows } from '../data/flows';
 import { lockScroll } from '../lib/scroll';
 import { sound } from '../lib/sound';
+import FlowStory from './FlowStory';
 import ProjectVisual from './ProjectVisual';
 import { GithubIcon, Reveal, RollText, SectionHead } from './ui';
 
@@ -30,6 +32,7 @@ function WorkCard({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
         <div className="wcard-tags label">
           <span>{p.category}</span>
           <span>{p.year}</span>
+          {flows[p.slug] && <span className="wcard-steps">{flows[p.slug].length}-step walkthrough</span>}
         </div>
         <h3>
           <RollText text={p.title} />
@@ -165,6 +168,8 @@ function CaseStudy({ p, onClose, onStep }: { p: Project; onClose: () => void; on
               ))}
             </div>
 
+            {flows[p.slug] && <FlowStory key={p.slug} steps={flows[p.slug]} />}
+
             <div className="case-cols">
               <div className="case-block">
                 <h3>What I did and found</h3>
@@ -275,7 +280,7 @@ export default function Projects() {
         <SectionHead
           eyebrow="Work"
           title="Projects *with* measured results"
-          sub="Each card shows what the project is and its headline result, taken from a held-out evaluation in the public repository. Open one for the full story."
+          sub="Each card shows what the project is and its headline result, taken from a held-out evaluation in the public repository. Open one for an animated step-by-step walkthrough of how it works."
         />
 
         <Reveal className="filters" >

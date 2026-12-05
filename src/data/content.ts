@@ -30,7 +30,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: 15, suffix: '', label: 'Public AI & engineering projects' },
+  { value: 16, suffix: '', label: 'Public AI & engineering projects' },
   { value: 3, suffix: '', label: 'DeepLearning.AI specializations' },
   { value: 2, suffix: '', label: 'Engineering & AI degrees' },
   { value: 3, suffix: '', label: 'Languages spoken' },
@@ -93,6 +93,32 @@ export const projects: Project[] = [
     ],
     featured: true,
     accent: '#f472b6',
+  },
+  {
+    slug: 'drawing-parts-list',
+    title: 'Mechanical Drawing Understanding: Part Lists without a BOM',
+    category: 'Engineering AI',
+    year: '2026',
+    context: 'Company project · working-student role · in progress',
+    summary:
+      'Turns PDF drawings of aluminium profile frames that have no bill of materials into a checked Excel part list. Fixed rules read the sheet exactly, a language model reasons about how the frame is built, and a validator marks every value as confirmed or review.',
+    highlights: [
+      'Evidence or review: a length counts as confirmed only if its arithmetic is right, its numbers are printed as dimensions and drawn lines measure it. Nothing is guessed.',
+      'On drawings with a parts table the rules alone read 651 of 651 rows. Without one, a model reading raised the lengths found from 17 to 31 of 33 on hand-made reference lists.',
+      'The public version is code only: a generated example drawing, 477 tests and a report, with all company and customer data removed.',
+    ],
+    metrics: [
+      { value: '651 / 651', label: 'Table rows read by the rules' },
+      { value: '31 / 33', label: 'Lengths found with one model reading' },
+      { value: '477', label: 'Automated tests' },
+    ],
+    tech: ['Python', 'PyMuPDF', 'Claude API', 'RapidOCR', 'Flask', 'React'],
+    links: [
+      { label: 'Code', href: repo('mechanical-drawing-parts-list'), kind: 'code' },
+      { label: 'Report', href: doc('mechanical-drawing-parts-list', 'docs/report.pdf'), kind: 'doc' },
+    ],
+    featured: true,
+    accent: '#f59e0b',
   },
   {
     slug: 'pneumonia-cnn-vit',

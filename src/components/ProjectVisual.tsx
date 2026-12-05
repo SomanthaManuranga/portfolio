@@ -391,13 +391,92 @@ function Network() {
   );
 }
 
+function Blueprint() {
+  // A frame drawing: its dimension lines are read, then rows of the part list appear
+  const rows = ['1120  x2', '800   x2', '720   x1', '560 = 600-40'];
+  return (
+    <svg viewBox="0 0 320 140" className="pv">
+      <rect x="34" y="26" width="120" height="76" className="pv-fill-soft" />
+      <rect x="42" y="34" width="104" height="60" className="pv-line" />
+      <line x1="94" y1="34" x2="94" y2="94" className="pv-line" />
+      <path d="M34 114 H154 M34 110 V118 M154 110 V118" className="pv-accent-line pv-draw" pathLength={600} />
+      <path d="M22 26 V102 M18 26 H26 M18 102 H26" className="pv-accent-line pv-draw" pathLength={600} />
+      <rect x="14" y="-6" width="150" height="4" className="pv-scan" />
+      {rows.map((r, n) => (
+        <g key={r} className="pv-box" style={{ animationDelay: `${0.5 + n * 0.45}s` }}>
+          <rect x="184" y={24 + n * 21} width="118" height="15" rx="2" />
+          <text x="190" y={35 + n * 21} className="pv-gatetext" style={{ fontSize: 8.5 }}>
+            {r}
+          </text>
+        </g>
+      ))}
+      <text x="78" y="131" className="pv-label">1200</text>
+      <text x="184" y="131" className="pv-label">confirmed or review</text>
+    </svg>
+  );
+}
+
+function Equation() {
+  // An equation whose symbols are linked, one by one, to their meaning in the text
+  const tags = [
+    { x: 86, w: 15, tx: 62, tw: 62, label: 'Hamiltonian', delay: 0 },
+    { x: 127, w: 25, tx: 114, tw: 52, label: 'frequency', delay: 0.7 },
+    { x: 219, w: 15, tx: 196, tw: 58, label: 'decay rate', delay: 1.4 },
+  ];
+  return (
+    <svg viewBox="0 0 320 140" className="pv">
+      <rect x="62" y="22" width="196" height="40" rx="6" className="pv-fill-soft" />
+      <text x="88.5" y="48" className="pv-gatetext" style={{ fontSize: 17 }} textLength="143" lengthAdjust="spacingAndGlyphs">
+        H = ħω a†a + κ
+      </text>
+      {tags.map((t) => (
+        <g key={t.label} className="pv-box" style={{ animationDelay: `${t.delay}s` }}>
+          <rect x={t.x} y="30" width={t.w} height="24" rx="2" />
+          <line x1={t.x + t.w / 2} y1="54" x2={t.x + t.w / 2} y2="82" className="pv-ctrl" />
+          <rect x={t.tx} y="82" width={t.tw} height="12" rx="2" className="pv-tag" />
+          <text x={t.tx + 4} y="91" className="pv-tagtext">
+            {t.label}
+          </text>
+        </g>
+      ))}
+      <text x="16" y="130" className="pv-label">930 equations</text>
+      <text x="226" y="130" className="pv-label">no LLM calls</text>
+    </svg>
+  );
+}
+
+function Battery() {
+  // CAN frames flow from the battery through the Pi to twelve live cell bars
+  const cells = [30, 34, 31, 36, 33, 40, 32, 35, 28, 34, 33, 31];
+  return (
+    <svg viewBox="0 0 320 140" className="pv">
+      <rect x="22" y="50" width="58" height="34" rx="5" className="pv-fill-soft" />
+      <rect x="80" y="60" width="5" height="14" rx="1" className="pv-fill-accent" />
+      <rect x="27" y="55" width="32" height="24" rx="3" className="pv-fill-accent pv-fade" />
+      <path d="M90 67 H146" className="pv-stream" />
+      <text x="104" y="58" className="pv-label">CAN</text>
+      <rect x="148" y="52" width="38" height="30" rx="4" className="pv-node" />
+      <text x="156" y="71" className="pv-gatetext" style={{ fontSize: 9 }}>
+        Pi 5
+      </text>
+      <path d="M188 67 H210" className="pv-stream" />
+      {cells.map((h, n) => (
+        <rect key={n} x={214 + n * 7.4} y={92 - h} width="5" height={h} rx="1" className={`pv-bar ${n === 5 ? 'hi' : ''}`} style={{ animationDelay: `${n * 0.08}s` }} />
+      ))}
+      <text x="22" y="130" className="pv-label">read-only</text>
+      <text x="214" y="130" className="pv-label">12 cells live</text>
+    </svg>
+  );
+}
+
 const map: Record<string, () => JSX.Element> = {
   'llm-backdoor-defense': Attention,
   'pneumonia-cnn-vit': GradCam,
   'xray-casting-defects': Detection,
   'quantum-circuit-dataset': Circuit,
-  'math-understanding-dataset': Document,
-  'agv-bms-monitor': Signal,
+  'drawing-parts-list': Blueprint,
+  'math-understanding-dataset': Equation,
+  'agv-bms-monitor': Battery,
   'cnn-drag-prediction': Airfoil,
   'layoutlmv3-funsd': Document,
   'corrosion-segmentation': Segmentation,

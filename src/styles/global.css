@@ -3020,3 +3020,175 @@ body {
     white-space: normal;
   }
 }
+
+/* ==================================================================
+   Case study: "How it works" walkthrough (FlowStory)
+   ================================================================== */
+.flow {
+  margin-top: 10px;
+  padding: clamp(20px, 2.6vw, 32px);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+.flow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.flow-head h3 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.flow-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--text-2);
+  transition: color 0.2s, border-color 0.2s;
+}
+.flow-toggle:hover {
+  color: var(--text);
+  border-color: var(--text-3);
+}
+.flow-toggle svg {
+  width: 13px;
+  height: 13px;
+}
+.flow-track {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--flow-n), minmax(0, 1fr));
+}
+.flow-step {
+  position: relative;
+  min-width: 0;
+}
+.flow-step > button {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 0 4px;
+  text-align: center;
+  color: var(--text-3);
+  transition: color 0.3s;
+}
+.flow-num {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.flow-name {
+  font-size: 0.8rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.flow-step.done > button,
+.flow-step > button:hover {
+  color: var(--text-2);
+}
+.flow-step.done .flow-num {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.flow-step.on > button {
+  color: var(--text);
+}
+.flow-step.on .flow-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+/* The line from this step's circle to the next one */
+.flow-link {
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 26px);
+  width: calc(100% - 52px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.flow-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.flow-step.done .flow-fill {
+  transform: scaleX(1);
+}
+.flow-step.on .flow-fill {
+  animation: flowFill var(--flow-ms) linear forwards;
+  animation-play-state: var(--flow-state);
+}
+@keyframes flowFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+.flow-stage {
+  margin-top: 24px;
+  padding: clamp(18px, 2.4vw, 28px);
+  min-height: 150px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.flow-stage h4 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.flow-stage p {
+  margin-top: 10px;
+  max-width: 62ch;
+  color: var(--text-2);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .flow-name {
+    display: none;
+  }
+  .flow-num {
+    width: 32px;
+    height: 32px;
+  }
+  .flow-link {
+    top: 15px;
+    left: calc(50% + 21px);
+    width: calc(100% - 42px);
+  }
+  .flow-stage {
+    min-height: 190px;
+  }
+}
