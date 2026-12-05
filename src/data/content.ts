@@ -196,28 +196,6 @@ export const projects: Project[] = [
     accent: '#a78bfa',
   },
   {
-    slug: 'math-understanding-dataset',
-    title: 'Math Understanding: Rule-Based Equation–Text Dataset from arXiv',
-    category: 'LLM & NLP',
-    year: '2026',
-    context: 'Project Work NLP · OTH Amberg-Weiden · in progress',
-    summary:
-      'A fully traceable pipeline that links every displayed equation in 50 arXiv papers to its name and explanation, and every symbol to its meaning, without prompting a language model. Structure comes first (LaTeXML HTML and MathML), grammar rules on a spaCy parse second.',
-    highlights: [
-      'Equations, symbols and referring sentences are exact look-ups in the arXiv HTML; only names and meanings need language rules.',
-      'Every entry carries an audit trail naming the function that produced each piece of information.',
-      'On unseen papers about 60% of names and 70% of symbol meanings are fully right; a relation metric in [-1, 1] and a manual RAG test complete the study.',
-    ],
-    metrics: [
-      { value: '930', label: 'Equations' },
-      { value: '519', label: 'Symbols' },
-      { value: '0', label: 'LLM calls in the pipeline' },
-    ],
-    tech: ['Python', 'spaCy', 'BeautifulSoup', 'MathML', 'TF-IDF', 'arXiv'],
-    links: [{ label: 'Code', href: repo('math-understanding-arxiv-equation-dataset'), kind: 'code' }],
-    accent: '#60a5fa',
-  },
-  {
     slug: 'cnn-drag-prediction',
     title: 'CNN Surrogate Model for Aerodynamic Drag Prediction',
     category: 'Engineering AI',
@@ -244,6 +222,28 @@ export const projects: Project[] = [
     ],
     featured: true,
     accent: '#38bdf8',
+  },
+  {
+    slug: 'math-understanding-dataset',
+    title: 'Math Understanding: Rule-Based Equation–Text Dataset from arXiv',
+    category: 'LLM & NLP',
+    year: '2026',
+    context: 'Project Work NLP · OTH Amberg-Weiden · in progress',
+    summary:
+      'A fully traceable pipeline that links every displayed equation in 50 arXiv papers to its name and explanation, and every symbol to its meaning, without prompting a language model. Structure comes first (LaTeXML HTML and MathML), grammar rules on a spaCy parse second.',
+    highlights: [
+      'Equations, symbols and referring sentences are exact look-ups in the arXiv HTML; only names and meanings need language rules.',
+      'Every entry carries an audit trail naming the function that produced each piece of information.',
+      'On unseen papers about 60% of names and 70% of symbol meanings are fully right; a relation metric in [-1, 1] and a manual RAG test complete the study.',
+    ],
+    metrics: [
+      { value: '930', label: 'Equations' },
+      { value: '519', label: 'Symbols' },
+      { value: '0', label: 'LLM calls in the pipeline' },
+    ],
+    tech: ['Python', 'spaCy', 'BeautifulSoup', 'MathML', 'TF-IDF', 'arXiv'],
+    links: [{ label: 'Code', href: repo('math-understanding-arxiv-equation-dataset'), kind: 'code' }],
+    accent: '#60a5fa',
   },
   {
     slug: 'layoutlmv3-funsd',

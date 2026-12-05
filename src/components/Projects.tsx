@@ -7,7 +7,7 @@ import { flows } from '../data/flows';
 import { lockScroll } from '../lib/scroll';
 import { sound } from '../lib/sound';
 import FlowStory from './FlowStory';
-import ProjectVisual from './ProjectVisual';
+import ProjectVisual, { categoryColor } from './ProjectVisual';
 import { GithubIcon, Reveal, RollText, SectionHead } from './ui';
 
 const linkIcon = (kind: Link['kind']) =>
@@ -20,8 +20,8 @@ function wideCount(n: number) {
 }
 
 /* ---------------- Card ---------------- */
-function WorkCard({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
-  const m = p.metrics[0];
+function WorkCard({ p, wide, onOpen }: { p: Project; wide: boolean; onOpen: (p: Project) => void }) {
+  const shown = wide ? p.metrics : p.metrics.slice(0, 1);
   return (
     <button className="wcard roll-host" onClick={() => onOpen(p)} aria-haspopup="dialog">
       <div className="wcard-media">
@@ -30,7 +30,10 @@ function WorkCard({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
       </div>
       <div className="wcard-body">
         <div className="wcard-tags label">
-          <span>{p.category}</span>
+          <span>
+            <i className="cat-dot" style={{ background: categoryColor[p.category] }} />
+            {p.category}
+          </span>
           <span>{p.year}</span>
           {flows[p.slug] && <span className="wcard-steps">{flows[p.slug].length}-step walkthrough</span>}
         </div>
@@ -39,9 +42,13 @@ function WorkCard({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
         </h3>
         <p>{p.summary}</p>
         <div className="wcard-foot">
-          <div>
-            <strong>{m.value}</strong>
-            <small>{m.label}</small>
+          <div className="wcard-metrics">
+            {shown.map((m) => (
+              <div key={m.label}>
+                <strong>{m.value}</strong>
+                <small>{m.label}</small>
+              </div>
+            ))}
           </div>
           <span className="go" aria-hidden>
             <ArrowUpRight />
@@ -157,7 +164,7 @@ function CaseStudy({ p, onClose, onStep }: { p: Project; onClose: () => void; on
               <p>{p.summary}</p>
             </div>
 
-            <ProjectVisual slug={p.slug} className="case-hero" />
+            <ProjectVisual key={p.slug} slug={p.slug} className="case-hero" always />
 
             <div className="case-metrics">
               {p.metrics.map((m) => (
@@ -286,6 +293,7 @@ export default function Projects() {
         <Reveal className="filters" >
           {(['All', ...categories] as Filter[]).map((c) => (
             <button key={c} aria-pressed={filter === c} className={`filter ${filter === c ? 'active' : ''}`} onClick={() => setFilter(c)}>
+              {c !== 'All' && <i className="cat-dot" style={{ background: categoryColor[c] }} />}
               {c}
               <span className="count">{counts[c] ?? 0}</span>
             </button>
@@ -305,7 +313,7 @@ export default function Projects() {
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
-                <WorkCard p={p} onOpen={openProject} />
+                <WorkCard p={p} wide={i < wide} onOpen={openProject} />
               </motion.li>
             ))}
           </AnimatePresence>
